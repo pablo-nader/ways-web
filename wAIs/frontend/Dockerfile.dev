@@ -1,0 +1,11 @@
+# syntax=docker/dockerfile:1.7
+# Development image: ships Node + pnpm, runs `vite dev` with HMR.
+
+FROM node:22-alpine
+WORKDIR /app
+RUN corepack enable
+
+EXPOSE 5173
+
+# Source is bind-mounted; node_modules lives in a named volume.
+CMD ["sh", "-c", "pnpm install && pnpm dev --host 0.0.0.0 --port 5173"]

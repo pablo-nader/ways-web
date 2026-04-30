@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>WAIs.Modules.Identity</RootNamespace>
+    <AssemblyName>WAIs.Modules.Identity</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Shared\WAIs.Shared.Abstractions\WAIs.Shared.Abstractions.csproj" />
+    <ProjectReference Include="..\..\..\Shared\WAIs.Shared.Infrastructure\WAIs.Shared.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

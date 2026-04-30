@@ -1,0 +1,4 @@
+# Features
+
+Cada subcarpeta corresponde a un dominio de UI (auth, catalog, sales, …)
+y contiene sus propios componentes, hooks, servicios y tests.

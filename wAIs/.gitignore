@@ -1,0 +1,30 @@
+# Local secrets
+.env
+*.env.local
+
+# .NET
+**/bin/
+**/obj/
+**/out/
+*.user
+*.suo
+.vs/
+
+# Node / Vite
+**/node_modules/
+**/dist/
+**/.vite/
+**/coverage/
+
+# Playwright
+**/test-results/
+**/playwright-report/
+**/playwright/.cache/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+Thumbs.db
+.DS_Store

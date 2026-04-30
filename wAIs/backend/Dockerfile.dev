@@ -1,0 +1,15 @@
+# syntax=docker/dockerfile:1.7
+# Development image: ships the SDK and runs `dotnet watch`.
+
+FROM mcr.microsoft.com/dotnet/sdk:10.0
+WORKDIR /src
+
+ENV ASPNETCORE_ENVIRONMENT=Development \
+    DOTNET_USE_POLLING_FILE_WATCHER=1 \
+    ASPNETCORE_HTTP_PORTS=8080
+
+EXPOSE 8080
+
+# Source is mounted as a volume by docker-compose.override.yml.
+# The actual command is provided by docker-compose.override.yml as well.
+CMD ["dotnet", "--info"]

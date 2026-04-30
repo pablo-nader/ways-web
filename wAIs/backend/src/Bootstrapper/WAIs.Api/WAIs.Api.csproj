@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <RootNamespace>WAIs.Api</RootNamespace>
+    <AssemblyName>WAIs.Api</AssemblyName>
+    <UserSecretsId>wais-api-dev</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MediatR" />
+    <PackageReference Include="FluentValidation" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Swashbuckle.AspNetCore" />
+    <PackageReference Include="Serilog.AspNetCore" />
+    <PackageReference Include="Serilog.Sinks.Console" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Shared\WAIs.Shared.Abstractions\WAIs.Shared.Abstractions.csproj" />
+    <ProjectReference Include="..\..\Shared\WAIs.Shared.Infrastructure\WAIs.Shared.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Modules\Identity\WAIs.Modules.Identity\WAIs.Modules.Identity.csproj" />
+    <ProjectReference Include="..\..\Modules\Catalog\WAIs.Modules.Catalog\WAIs.Modules.Catalog.csproj" />
+    <ProjectReference Include="..\..\Modules\Sales\WAIs.Modules.Sales\WAIs.Modules.Sales.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,32 @@
+# Development overrides: hot reload + bind mounts.
+# Activated automatically by `docker compose up`.
+
+services:
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      DOTNET_USE_POLLING_FILE_WATCHER: "1"
+    volumes:
+      - ./backend:/src
+      - wais_nuget:/root/.nuget/packages
+    command: dotnet watch run --project /src/src/Bootstrapper/WAIs.Api/WAIs.Api.csproj --urls http://0.0.0.0:8080 --non-interactive
+
+  web:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    environment:
+      VITE_API_URL: ${VITE_API_URL}
+    volumes:
+      - ./frontend:/app
+      - wais_node_modules:/app/node_modules
+    command: pnpm dev --host 0.0.0.0 --port 5173
+    ports:
+      - "${WEB_PORT:-5173}:5173"
+
+volumes:
+  wais_nuget:
+  wais_node_modules:
