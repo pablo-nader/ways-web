@@ -6,16 +6,13 @@ using WAIs.Shared.Abstractions.Modules;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Logging
 builder.Host.UseSerilog((ctx, lc) => lc
     .ReadFrom.Configuration(ctx.Configuration)
     .WriteTo.Console());
 
-// Framework services
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-// Modules (modular monolith composition root)
 builder.Services
     .AddIdentityModule(builder.Configuration)
     .AddCatalogModule(builder.Configuration)
@@ -33,13 +30,11 @@ app.UseSerilogRequestLogging();
 
 app.MapGet("/health", () => Results.Ok(new { status = "ok" })).WithTags("Meta");
 
-// Each module wires its own endpoints.
-foreach (var module in app.Services.GetServices<IModule>())
+foreach (IModule module in app.Services.GetServices<IModule>())
 {
     module.MapEndpoints(app);
 }
 
 app.Run();
 
-// Exposed for WebApplicationFactory<T> in integration tests.
 public partial class Program;

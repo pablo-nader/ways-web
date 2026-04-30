@@ -18,18 +18,19 @@ public sealed class CatalogModule : IModule
 
     public void MapEndpoints(IEndpointRouteBuilder endpoints)
     {
-        var group = endpoints.MapGroup("/api/catalog").WithTags("Catalog");
+        RouteGroupBuilder group = endpoints.MapGroup("/api/catalog").WithTags("Catalog");
         group.MapGet("/health", () => Results.Ok(new { module = "catalog", status = "ok" }));
     }
 }
 
 public static class CatalogModuleExtensions
 {
+    /// <summary>Registers Catalog module services into the DI container.</summary>
     public static IServiceCollection AddCatalogModule(
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        var module = new CatalogModule();
+        CatalogModule module = new();
         module.Register(services, configuration);
         services.AddSingleton<IModule>(module);
         return services;

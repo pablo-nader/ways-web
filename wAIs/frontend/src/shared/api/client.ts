@@ -1,9 +1,6 @@
 const baseUrl = import.meta.env.VITE_API_URL ?? '';
 
-/**
- * Thin fetch wrapper. Will be replaced by an OpenAPI-generated client
- * once the backend exposes its schema.
- */
+/** Minimal fetch wrapper. Returns the parsed JSON body or throws on non-2xx responses. */
 export async function apiFetch<T>(
   path: string,
   init?: RequestInit,

@@ -5,8 +5,6 @@ export const router = createBrowserRouter([
   {
     path: '/',
     element: <App />,
-    children: [
-      // TODO: routes per feature.
-    ],
+    children: [],
   },
 ]);
