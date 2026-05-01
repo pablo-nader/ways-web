@@ -109,11 +109,21 @@ lo contrario. El orden propuesto va de menor a mayor riesgo y dependencia.
 
 ## Fase 5 — Clientes y cuenta corriente
 
-- [ ] [F] Módulo `Customers` (o submódulo en `Identity`).
-- [ ] [F] CRUD de cliente (con `acuerdo`, `lista` de precios).
+- [x] [F] Módulo `Contacts` unificado (clientes + proveedores) con
+      entidades `Contact`, `CustomerExtension`, `SupplierExtension`,
+      `ContactPerson`, `SupplierPaymentAccount`, `ProductSupplier`,
+      padrones `PaymentTerm` y `CustomerCategory`. Validación CUIT/CUIL
+      por módulo 11.
+- [x] [F] Endpoints `/api/contacts/clients/{clientId}/...` con CRUD,
+      paginación, filtros tipo (cliente/proveedor) y búsqueda.
+- [x] [F] Cross-module hacia `Catalog` para validar `ProductSupplier`.
+- [x] [W] Pantallas: listado con tabs (Todos/Clientes/Proveedores),
+      formulario con tabs (General/Cliente/Proveedor) y padrones
+      (condiciones de pago, categorías de cliente).
+- [x] ADR `0009-contacts-module.md`.
 - [ ] [F] Estado de cuenta corriente (extracto por período).
 - [ ] [F] Pago a cuenta + ajuste manual.
-- [ ] [W] Pantalla de cliente + estado de cuenta.
+- [ ] [W] Estado de cuenta del cliente integrado al detalle.
 
 ## Fase 6 — Ofertas
 

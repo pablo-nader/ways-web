@@ -1,5 +1,6 @@
 using Serilog;
 using WAIs.Modules.Catalog;
+using WAIs.Modules.Contacts;
 using WAIs.Modules.Identity;
 using WAIs.Modules.Identity.Api;
 using WAIs.Modules.Identity.Infrastructure.Auth;
@@ -18,6 +19,7 @@ builder.Services.AddSwaggerGen();
 builder.Services
     .AddIdentityModule(builder.Configuration)
     .AddCatalogModule(builder.Configuration)
+    .AddContactsModule(builder.Configuration)
     .AddSalesModule(builder.Configuration);
 
 var app = builder.Build();

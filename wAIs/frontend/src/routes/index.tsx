@@ -20,6 +20,10 @@ import { PriceListDetailPage } from '@/features/catalog/pages/PriceListDetailPag
 import { ProductsPage } from '@/features/catalog/pages/ProductsPage';
 import { ProductFormPage } from '@/features/catalog/pages/ProductFormPage';
 import { StockPage } from '@/features/catalog/pages/StockPage';
+import { ContactsPage } from '@/features/contacts/pages/ContactsPage';
+import { ContactFormPage } from '@/features/contacts/pages/ContactFormPage';
+import { PaymentTermsPage } from '@/features/contacts/pages/PaymentTermsPage';
+import { CustomerCategoriesPage } from '@/features/contacts/pages/CustomerCategoriesPage';
 import { AppShell } from '@/shared/layout/AppShell';
 import {
   ClientAdminRoute,
@@ -65,6 +69,11 @@ export const router = createBrowserRouter([
               { path: '/catalog/products/new', element: <ProductFormPage /> },
               { path: '/catalog/products/:productId', element: <ProductFormPage /> },
               { path: '/catalog/stock', element: <StockPage /> },
+              { path: '/contacts', element: <ContactsPage /> },
+              { path: '/contacts/new', element: <ContactFormPage /> },
+              { path: '/contacts/payment-terms', element: <PaymentTermsPage /> },
+              { path: '/contacts/customer-categories', element: <CustomerCategoriesPage /> },
+              { path: '/contacts/:contactId', element: <ContactFormPage /> },
             ],
           },
         ],

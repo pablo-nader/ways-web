@@ -22,6 +22,7 @@ export function AppShell() {
   const navigate = useNavigate();
   const logout = useLogout();
   const [catalogAnchor, setCatalogAnchor] = useState<HTMLElement | null>(null);
+  const [contactsAnchor, setContactsAnchor] = useState<HTMLElement | null>(null);
   const [padronAnchor, setPadronAnchor] = useState<HTMLElement | null>(null);
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
 
@@ -82,6 +83,22 @@ export function AppShell() {
                     onClick={() => setCatalogAnchor(null)}>Listas de precios</MenuItem>
                   <MenuItem component={RouterLink} to="/catalog/stock"
                     onClick={() => setCatalogAnchor(null)}>Stock</MenuItem>
+                </Menu>
+              </>
+            )}
+            {isClientAdmin && (
+              <>
+                <Button color="inherit" endIcon={<ArrowDropDownIcon />}
+                  onClick={(e) => setContactsAnchor(e.currentTarget)}>
+                  Contactos
+                </Button>
+                <Menu anchorEl={contactsAnchor} open={!!contactsAnchor} onClose={() => setContactsAnchor(null)}>
+                  <MenuItem component={RouterLink} to="/contacts"
+                    onClick={() => setContactsAnchor(null)}>Listado</MenuItem>
+                  <MenuItem component={RouterLink} to="/contacts/payment-terms"
+                    onClick={() => setContactsAnchor(null)}>Condiciones de pago</MenuItem>
+                  <MenuItem component={RouterLink} to="/contacts/customer-categories"
+                    onClick={() => setContactsAnchor(null)}>Categorías de cliente</MenuItem>
                 </Menu>
               </>
             )}

@@ -19,6 +19,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\Modules\Identity\WAIs.Modules.Identity\WAIs.Modules.Identity.csproj" />
     <ProjectReference Include="..\..\src\Modules\Catalog\WAIs.Modules.Catalog\WAIs.Modules.Catalog.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Contacts\WAIs.Modules.Contacts\WAIs.Modules.Contacts.csproj" />
     <ProjectReference Include="..\..\src\Modules\Sales\WAIs.Modules.Sales\WAIs.Modules.Sales.csproj" />
   </ItemGroup>
 
