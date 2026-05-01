@@ -21,15 +21,42 @@ lo contrario. El orden propuesto va de menor a mayor riesgo y dependencia.
 
 ## Fase 1 — Identidad y acceso
 
-- [ ] [F] Módulo `Identity`: entidad `User`, `Role`, `Location`.
-- [ ] [F] Endpoint `POST /api/v1/auth/login` (JWT).
-- [ ] [F] Hash de contraseñas con `PasswordHasher`.
-- [ ] [F] Middleware de autenticación + autorización por roles.
-- [ ] [F] Endpoint `GET /api/v1/auth/me`.
-- [ ] [W] Página de login + selector de local.
-- [ ] [W] Layout principal autenticado (AppBar + Drawer + tema MUI).
-- [ ] [W] Cliente HTTP con interceptor de token.
-- [ ] [F+W] Selección de punto de venta multi-local en sesión/JWT.
+- [x] [F] Módulo `Identity`: entidades `User`, `Role`, `Client`, `Company`,
+      `Branch`, `RefreshToken` y tablas pivote `UserClientRole` /
+      `UserCompanyRole` / `UserBranchRole`.
+- [x] [F] Endpoints de auth (`/api/identity/auth/...`):
+      `register`, `login` (JWT HS256, 15 min), `refresh` (cookie HttpOnly
+      `wais_refresh` + rotación), `logout`, `forgot-password`,
+      `reset-password`, `select-branch`, `select-admin-context`, `me`.
+- [x] [F] Hash de contraseñas con `BCrypt.Net-Next` (workFactor 11).
+- [x] [F] Middleware `JwtBearer` + políticas (`AnyAuthenticated`,
+      `DeveloperOnly`, `ClientAdminOrDeveloper`).
+- [x] [F] Endpoint `GET /api/identity/me` con scopes (sucursales y clientes
+      administrados).
+- [x] [F] Panel **Developer**: CRUD `Client` / `Company` / `Branch` +
+      asignación / revocación de `ClientAdmin`.
+- [x] [F] Panel **ClientAdmin** (scoped a su `clientId`): alta de usuarios
+      operativos, asignación / revocación de roles por sucursal,
+      activar/desactivar.
+- [x] [F] `/api/dashboard` "hola mundo" protegido como sanity check.
+- [x] [W] Páginas: Login, Register, ForgotPassword, ResetPassword,
+      SelectBranch, SelectAdminContext, Dashboard.
+- [x] [W] Layout principal autenticado (`AppShell` con AppBar + menú de
+      cuenta + cambio de sucursal / cliente admin).
+- [x] [W] Cliente HTTP con interceptor de token + refresh automático en
+      401 + cookie HttpOnly.
+- [x] [W] Store `useAuthStore` (Zustand, token solo en memoria) +
+      `AuthProvider` que rehidrata vía `/refresh` al cargar.
+- [x] [W] Guards de rutas: `ProtectedRoute`, `DeveloperRoute`,
+      `ClientAdminRoute`, `BranchRequiredRoute`.
+- [x] [W] Pantallas Developer (`/developer/clients`, detalle de cliente
+      con companies / branches / asignación de admins).
+- [x] [W] Pantalla ClientAdmin (`/admin/users` con alta + roles inline).
+- [x] [F+W] Selección de punto de venta multi-local en sesión/JWT
+      (claim `branchId`, rotación de refresh al cambiar).
+- [x] Tests: backend xUnit (12 unit + 7 integration con Testcontainers
+      defensivos), frontend Vitest (7) + scaffolding Playwright.
+- [x] ADR `0007-auth-token-strategy.md`.
 
 ## Fase 2 — Catálogo (lectura)
 
