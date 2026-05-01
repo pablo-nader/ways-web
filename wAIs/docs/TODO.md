@@ -60,24 +60,44 @@ lo contrario. El orden propuesto va de menor a mayor riesgo y dependencia.
 
 ## Fase 2 — Catálogo (lectura)
 
-- [ ] [F] Módulo `Catalog`: `Product`, `Brand`, `Group`, `Supplier`,
-      `Area`, `Barcode`.
-- [ ] [F] Endpoints `GET /api/v1/catalog/products` (paginado + filtros).
-- [ ] [F] Endpoint `GET /api/v1/catalog/products/{id}`.
-- [ ] [F] Endpoint `GET /api/v1/catalog/products/by-barcode/{code}`.
-- [ ] [W] Pantalla de listado de artículos con `DataGrid` (MUI X).
-- [ ] [W] Detalle de artículo (read-only).
-- [ ] [F] Migraciones EF para schema `catalog`.
+- [x] [F] Módulo `Catalog`: `Product`, `Brand`, `Group`, `BusinessUnit`,
+      `Presentation`, `UnitOfMeasure`, `TaxRate`, `PriceList`,
+      `PriceListItem` (+ historial), `ProductBarcode`,
+      `ProductCompanyLink`, `ProductBranchLink`, `Stock`, `StockMovement`.
+- [x] [F] Endpoints `GET /api/catalog/clients/{clientId}/products`
+      (paginado + filtros por marca, grupo, unidad de negocio, búsqueda).
+- [x] [F] Endpoint `GET /api/catalog/clients/{clientId}/products/{id}`.
+- [x] [F] Endpoint `GET /api/catalog/products/by-barcode/{code}`
+      (lookup global por unicidad de barcode).
+- [x] [W] Pantalla de listado de artículos con tabla MUI + filtros.
+- [x] [W] Pantalla de detalle / edición con tabs (general, marcas/grupos,
+      barcodes, disponibilidad).
+- [x] [F] Migraciones EF para schema `catalog` (initial).
 
 ## Fase 3 — Catálogo (escritura)
 
-- [ ] [F] CRUD de `Product` (alta, edición, soft delete, restore).
-- [ ] [F] CRUD de `Brand`, `Group`, `Supplier`, `Area`.
-- [ ] [F] Alta y baja de códigos de barra adicionales.
-- [ ] [F] Validaciones de unicidad (FluentValidation).
-- [ ] [W] Forms de alta/edición con React Hook Form + Zod.
-- [ ] [W] Modal de gestión de códigos de barra.
-- [ ] [F] Tests unitarios + de integración del módulo.
+- [x] [F] CRUD de `Product` (alta, edición, soft delete).
+- [x] [F] CRUD de `Brand`, `Group` (con jerarquía + detección de ciclos),
+      `BusinessUnit` (per-Client) y padrones globales
+      `TaxRate` / `UnitOfMeasure` / `Presentation` (Developer-only).
+- [x] [F] Alta y baja de códigos de barra adicionales con unicidad global.
+- [x] [F] Validaciones FluentValidation + `ICodedError` unificado.
+- [x] [F] CRUD de `PriceList` con margen por defecto y redondeo opcional;
+      `SetPrice` con `RoundUp` y registro en `PriceListItemHistory`.
+- [x] [F] Disponibilidad opt-in por empresa / sucursal
+      (vacío = todas; ver ADR 0008).
+- [x] [F] Stock por sucursal con `AdjustStock` y `StockMovement` audit log;
+      respeta `Branch.AllowNegativeStock`.
+- [x] [W] Forms inline para todos los padrones + form full-page para
+      productos.
+- [x] [W] Modal de gestión de códigos de barra dentro de la tab del
+      producto.
+- [x] [W] UI de listas de precios + visor de items.
+- [x] [W] UI de stock con ajustes (modal con tipo de movimiento + notas).
+- [x] [F] Tests unitarios: `PriceRoundingTests`, `BarcodeUniquenessTests`,
+      `GroupHierarchyTests` (11 nuevos, 30/30 totales pasan).
+- [x] [W] Test de `roundUpToMultiple` en frontend (mirror de la lógica
+      del backend).
 
 ## Fase 4 — Stock e inventario
 

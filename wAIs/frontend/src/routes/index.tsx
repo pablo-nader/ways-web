@@ -9,6 +9,17 @@ import { DashboardPage } from '@/features/auth/pages/DashboardPage';
 import { ClientsPage } from '@/features/developer-admin/pages/ClientsPage';
 import { ClientDetailPage } from '@/features/developer-admin/pages/ClientDetailPage';
 import { UsersPage } from '@/features/client-admin/pages/UsersPage';
+import { TaxRatesPage } from '@/features/catalog/pages/TaxRatesPage';
+import { UomPage } from '@/features/catalog/pages/UomPage';
+import { PresentationsPage } from '@/features/catalog/pages/PresentationsPage';
+import { BrandsPage } from '@/features/catalog/pages/BrandsPage';
+import { BusinessUnitsPage } from '@/features/catalog/pages/BusinessUnitsPage';
+import { GroupsPage } from '@/features/catalog/pages/GroupsPage';
+import { PriceListsPage } from '@/features/catalog/pages/PriceListsPage';
+import { PriceListDetailPage } from '@/features/catalog/pages/PriceListDetailPage';
+import { ProductsPage } from '@/features/catalog/pages/ProductsPage';
+import { ProductFormPage } from '@/features/catalog/pages/ProductFormPage';
+import { StockPage } from '@/features/catalog/pages/StockPage';
 import { AppShell } from '@/shared/layout/AppShell';
 import {
   ClientAdminRoute,
@@ -36,11 +47,25 @@ export const router = createBrowserRouter([
             children: [
               { path: '/developer/clients', element: <ClientsPage /> },
               { path: '/developer/clients/:clientId', element: <ClientDetailPage /> },
+              { path: '/developer/catalog/tax-rates', element: <TaxRatesPage /> },
+              { path: '/developer/catalog/uom', element: <UomPage /> },
+              { path: '/developer/catalog/presentations', element: <PresentationsPage /> },
             ],
           },
           {
             element: <ClientAdminRoute />,
-            children: [{ path: '/admin/users', element: <UsersPage /> }],
+            children: [
+              { path: '/admin/users', element: <UsersPage /> },
+              { path: '/catalog/brands', element: <BrandsPage /> },
+              { path: '/catalog/business-units', element: <BusinessUnitsPage /> },
+              { path: '/catalog/groups', element: <GroupsPage /> },
+              { path: '/catalog/price-lists', element: <PriceListsPage /> },
+              { path: '/catalog/price-lists/:priceListId', element: <PriceListDetailPage /> },
+              { path: '/catalog/products', element: <ProductsPage /> },
+              { path: '/catalog/products/new', element: <ProductFormPage /> },
+              { path: '/catalog/products/:productId', element: <ProductFormPage /> },
+              { path: '/catalog/stock', element: <StockPage /> },
+            ],
           },
         ],
       },

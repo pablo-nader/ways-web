@@ -13,6 +13,7 @@ internal sealed class BranchConfiguration : IEntityTypeConfiguration<Branch>
         builder.HasIndex(x => x.CompanyId);
         builder.Property(x => x.Name).IsRequired().HasMaxLength(200);
         builder.Property(x => x.Address).HasMaxLength(500);
+        builder.Property(x => x.AllowNegativeStock).HasDefaultValue(false);
         builder.HasIndex(x => new { x.CompanyId, x.Name }).IsUnique();
     }
 }

@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using WAIs.Modules.Identity.Application;
+using WAIs.Shared.Abstractions.Errors;
 
 namespace WAIs.Modules.Identity.Api;
 
@@ -24,9 +25,9 @@ public static class IdentityExceptionHandler
 
             switch (error)
             {
-                case IdentityException ie:
-                    logger.LogWarning(ie, "Identity error {Code}", ie.Code);
-                    await Write(ctx, ie.HttpStatus, new { code = ie.Code, message = ie.Message });
+                case ICodedError coded:
+                    logger.LogWarning(error, "Module error {Code}", coded.Code);
+                    await Write(ctx, coded.HttpStatus, new { code = coded.Code, message = error!.Message });
                     break;
 
                 case ValidationException ve:

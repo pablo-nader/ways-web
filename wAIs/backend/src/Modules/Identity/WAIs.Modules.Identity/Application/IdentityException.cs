@@ -1,6 +1,8 @@
+using WAIs.Shared.Abstractions.Errors;
+
 namespace WAIs.Modules.Identity.Application;
 
-internal sealed class IdentityException(string code, string message, int httpStatus = 400) : Exception(message)
+internal sealed class IdentityException(string code, string message, int httpStatus = 400) : Exception(message), ICodedError
 {
     public string Code { get; } = code;
     public int HttpStatus { get; } = httpStatus;

@@ -7,5 +7,6 @@ internal sealed class Branch
     public string Name { get; set; } = string.Empty;
     public string? Address { get; set; }
     public bool IsActive { get; set; }
+    public bool AllowNegativeStock { get; set; }
     public DateTime CreatedAt { get; set; }
 }

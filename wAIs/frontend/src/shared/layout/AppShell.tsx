@@ -12,6 +12,7 @@ import {
   Typography,
 } from '@mui/material';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
+import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import { Link as RouterLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '@/shared/auth/useAuthStore';
 import { useLogout } from '@/features/auth/hooks/useAuthMutations';
@@ -20,6 +21,8 @@ export function AppShell() {
   const user = useAuthStore((s) => s.user);
   const navigate = useNavigate();
   const logout = useLogout();
+  const [catalogAnchor, setCatalogAnchor] = useState<HTMLElement | null>(null);
+  const [padronAnchor, setPadronAnchor] = useState<HTMLElement | null>(null);
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
 
   const isDeveloper = user?.primaryRole === 'Developer';
@@ -44,6 +47,44 @@ export function AppShell() {
             {isClientAdmin && (
               <Button color="inherit" component={RouterLink} to="/admin/users">
                 Usuarios
+            {isDeveloper && (
+              <>
+                <Button color="inherit" endIcon={<ArrowDropDownIcon />}
+                  onClick={(e) => setPadronAnchor(e.currentTarget)}>
+                  Padrones
+                </Button>
+                <Menu anchorEl={padronAnchor} open={!!padronAnchor} onClose={() => setPadronAnchor(null)}>
+                  <MenuItem component={RouterLink} to="/developer/catalog/tax-rates"
+                    onClick={() => setPadronAnchor(null)}>Alícuotas IVA</MenuItem>
+                  <MenuItem component={RouterLink} to="/developer/catalog/uom"
+                    onClick={() => setPadronAnchor(null)}>Unidades de medida</MenuItem>
+                  <MenuItem component={RouterLink} to="/developer/catalog/presentations"
+                    onClick={() => setPadronAnchor(null)}>Presentaciones</MenuItem>
+                </Menu>
+              </>
+            )}
+            {isClientAdmin && (
+              <>
+                <Button color="inherit" endIcon={<ArrowDropDownIcon />}
+                  onClick={(e) => setCatalogAnchor(e.currentTarget)}>
+                  Catálogo
+                </Button>
+                <Menu anchorEl={catalogAnchor} open={!!catalogAnchor} onClose={() => setCatalogAnchor(null)}>
+                  <MenuItem component={RouterLink} to="/catalog/products"
+                    onClick={() => setCatalogAnchor(null)}>Productos</MenuItem>
+                  <MenuItem component={RouterLink} to="/catalog/brands"
+                    onClick={() => setCatalogAnchor(null)}>Marcas</MenuItem>
+                  <MenuItem component={RouterLink} to="/catalog/groups"
+                    onClick={() => setCatalogAnchor(null)}>Grupos</MenuItem>
+                  <MenuItem component={RouterLink} to="/catalog/business-units"
+                    onClick={() => setCatalogAnchor(null)}>Unidades de negocio</MenuItem>
+                  <MenuItem component={RouterLink} to="/catalog/price-lists"
+                    onClick={() => setCatalogAnchor(null)}>Listas de precios</MenuItem>
+                  <MenuItem component={RouterLink} to="/catalog/stock"
+                    onClick={() => setCatalogAnchor(null)}>Stock</MenuItem>
+                </Menu>
+              </>
+            )}
               </Button>
             )}
           </Stack>

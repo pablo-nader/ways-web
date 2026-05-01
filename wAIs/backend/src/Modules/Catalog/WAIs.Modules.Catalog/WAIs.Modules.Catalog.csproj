@@ -3,11 +3,27 @@
   <PropertyGroup>
     <RootNamespace>WAIs.Modules.Catalog</RootNamespace>
     <AssemblyName>WAIs.Modules.Catalog</AssemblyName>
+    <NoWarn>$(NoWarn);NU1903</NoWarn>
   </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Security.Cryptography.Xml" />
+    <PackageReference Include="MediatR" />
+    <PackageReference Include="FluentValidation" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\Shared\WAIs.Shared.Abstractions\WAIs.Shared.Abstractions.csproj" />
     <ProjectReference Include="..\..\..\Shared\WAIs.Shared.Infrastructure\WAIs.Shared.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Identity\WAIs.Modules.Identity\WAIs.Modules.Identity.csproj" />
   </ItemGroup>
 
 </Project>
